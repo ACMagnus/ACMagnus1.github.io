@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>福尔摩斯互动探案</title>
+<style>
+body{
+background:#1a1a1a;
+color:#e0e0d0;
+font-family:"Times New Roman",serif;
+max-width:800px;
+margin:40px auto;
+padding:20px;
+line-height:1.6;
+}
+.story{
+font-size:18px;
+margin-bottom:30px;
+}
+.choice{
+display:block;
+background:#333;
+color:#f0f0c0;
+border:1px solid #666;
+padding:12px 20px;
+margin:10px 0;
+cursor:pointer;
+border-radius:4px;
+font-size:17px;
+}
+.choice:hover{
+background:#444;
+border-color:#999;
+}
+.title{
+font-size:28px;
+margin-bottom:20px;
+color:#f9eac0;
+}
+</style>
+</head>
+<body>
+<div class="title">福尔摩斯：血字的研究</div>
+<div id="story" class="story">
+1881年，伦敦贝克街221B。
+你是华生医生，刚和福尔摩斯成为室友。
+清晨，一封匿名信送到：劳里斯顿花园街3号发生凶案。
+福尔摩斯放下小提琴，眼神发亮：“华生，我们该行动了。”
+</div>
+<button class="choice" onclick="go(1)">立刻前往案发现场</button>
+<button class="choice" onclick="go(2)">先分析信件寻找线索</button>
+<button class="choice" onclick="go(3)">去找雷斯垂德探长问清情况</button>
+
+<script>
+const story = document.getElementById('story');
+const choices = document.querySelectorAll('.choice');
+
+function hideChoices() {
+choices.forEach(c => c.style.display = 'none');
+}
+
+function showChoice(text, fn) {
+const b = document.createElement('button');
+b.className = 'choice';
+b.innerText = text;
+b.onclick = fn;
+document.body.appendChild(b);
+}
+
+function go(n) {
+hideChoices();
+if(n===1) {
+story.innerHTML = `你们抵达空屋，客厅躺着一具男尸，墙壁用血写着：RACHE。
+地上有一枚女性婚戒，房间没有强行闯入痕迹。
+福尔摩斯看向你：“先查哪里？”`;
+showChoice('检查死者死因',()=>{
+story.innerHTML=`你判断死者为中毒身亡，死亡时间不超过两小时。
+福尔摩斯：“很好，这缩小了凶手范围。”`;
+showChoice('继续调查血字',()=>{
+story.innerHTML=`福尔摩斯冷笑：“RACHE是德语‘复仇’，凶手想误导我们。”
+案件突破口出现，真凶即将落网。`;
+});
+showChoice('检查婚戒线索',()=>{
+story.innerHTML=`婚戒内侧刻有名字，福尔摩斯推断凶手与一位女性有关。
+线索链已经完整。`;
+});
+});
+showChoice('研究墙上血字',()=>{
+story.innerHTML=`福尔摩斯：“这不是英国人的写法，凶手想伪装成德国人。”
+你恍然大悟。`;
+});
+showChoice('捡起婚戒查看',()=>{
+story.innerHTML=`这是关键证物，福尔摩斯决定用它引诱凶手现身。`;
+});
+}
+
+if(n===2) {
+story.innerHTML=`福尔摩斯对着灯光观察：“纸张粗糙，墨水廉价，寄信人慌张且文化不高。”
+他已经推断出凶手大致特征。`;
+showChoice('跟随福尔摩斯前往现场',()=>go(1));
+}
+
+if(n===3) {
+story.innerHTML=`雷斯垂德探长不耐烦地说：“现场被保护好了，就等你们。”
+你们立刻前往劳里斯顿花园街。`;
+showChoice('进入案发现场',()=>go(1));
+}
+}
+</script>
+</body>
+</html>
